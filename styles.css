@@ -1,52 +1,330 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-size: 18px;
+/* Varun Bhoopalam — shared stylesheet for the whole site.
+   Fonts: Source Serif 4 and Source Sans 3, self-hosted woff2 files
+   (Fontsource 5.3.2, latin subset). No other third-party requests. */
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-li {
-    list-style: none;
+:root {
+  --ink: #2B241F;
+  --deep: #18130F;
+  --rust: #9A3B1E;
+  --rule: #D9D0C2;
+  --panel: #F6F1E8;
+  --muted: #6E645B;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
-img {
-    max-width: 100%;
-    max-height: 100%;
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  border-top: 6px solid var(--rust);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.125rem, 4.6vw, 1.1875rem);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.js-list-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-auto-rows: minmax(40px, auto);
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(30px, 7vw, 54px) clamp(20px, 5vw, 32px) clamp(42px, 8vw, 64px);
 }
 
-.js-list-container li {
-    font-size: 80%;
-    text-align: center;
-}
+/* ---------- links ---------- */
 
-ul li {
-    margin-bottom: 10px;
-    border-bottom: 1px solid black;
+a {
+  color: var(--rust);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+
+/* ---------- top header ---------- */
+
+.site-header { margin: 0 0 clamp(26px, 6vw, 42px); }
+
+.wordmark {
+  display: inline-block;
+  margin: -10px 0;      /* generous tap target without changing the layout */
+  padding: 10px 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust);
+  text-decoration: none;
+}
+.wordmark:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* ---------- headlines and text ---------- */
 
 h1 {
-    margin-bottom: 5px;
-    font-size: 200%;
+  margin: 0 0 clamp(20px, 4.5vw, 26px);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 6.5vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--deep);
+  text-wrap: balance;
 }
 
-h2 {
-    font-size: 150%;
-    margin-bottom: 10px;
-    margin-top: 10px;
+.lede {
+  margin: 0 0 clamp(30px, 7vw, 44px);
+  font-size: clamp(1.1875rem, 4.9vw, 1.3125rem);
+  line-height: 1.42;
+  color: var(--ink);
 }
 
-.container {
-    margin-left: 15px;
-    margin-right: 15px;
+p { margin: 0 0 1.05em; }
+
+/* small rust labels: KEEP READING IF THIS IS YOU, RESULTS..., BOOK 30 MINUTES */
+.label {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
 }
 
-.start-block {
-    border-top: 1px solid black;
-    border-bottom: 1px solid black;
+.section-label {
+  margin: clamp(30px, 6vw, 42px) 0 14px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+ul { margin: 0 0 1.05em; padding-left: 1.2em; }
+li { margin: 0 0 0.55em; }
+li:last-child { margin-bottom: 0; }
+li::marker { color: var(--rust); }
+
+/* ---------- keep reading panel ---------- */
+
+.panel {
+  margin: 0 0 clamp(26px, 5vw, 34px);
+  padding: clamp(16px, 4vw, 22px) clamp(16px, 4.2vw, 24px) clamp(16px, 4vw, 22px);
+  background: var(--panel);
+  border-left: 4px solid var(--rust);
+}
+.panel .label { margin: 0 0 12px; }
+.panel ul { margin: 0; font-size: 1.0625rem; line-height: 1.44; }
+.panel-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 1.0625rem;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+/* ---------- home: two doors ---------- */
+
+.doors { margin: 0 0 clamp(34px, 7vw, 48px); }
+
+.door {
+  position: relative;
+  margin: 0 0 clamp(16px, 4vw, 20px);
+  padding: clamp(18px, 4.4vw, 24px);
+  border: 1px solid var(--rule);
+}
+.door:last-child { margin-bottom: 0; }
+
+.door h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 5.4vw, 1.5rem);
+  line-height: 1.2;
+  color: var(--deep);
+}
+
+.door-if {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.door-go { margin: 0; }
+
+.door-go a {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.7188rem;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+/* the whole door is one tappable target */
+.door-go a::after { content: ""; position: absolute; inset: 0; }
+
+.door:hover { border-color: var(--rust); }
+.door:hover h2 { color: var(--rust); }
+
+/* ---------- home bio block ---------- */
+
+.bio {
+  margin: clamp(34px, 7vw, 46px) 0 0;
+  padding-top: clamp(24px, 5vw, 32px);
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  margin: clamp(40px, 8vw, 56px) 0 0;
+  padding-top: clamp(22px, 5vw, 28px);
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.footer-block { margin: 0 0 18px; }
+.footer-block:last-child { margin-bottom: 0; }
+.footer-block p { margin: 0; }
+.footer-block .label { margin: 0 0 2px; }
+
+.site-footer a {
+  display: inline-block;
+  padding: 9px 0;      /* comfortable tap target, about 40px tall */
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--rust);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- print: looks like the one-pager ---------- */
+
+@media print {
+  @page { margin: 16mm 15mm; }
+
+  html, body { background: #ffffff; }
+
+  body {
+    border-top: 5px solid #000000;
+    max-width: none;
+    padding: 0;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .wrap { max-width: none; margin: 0; padding: 0; }
+
+  .site-header { margin: 0 0 12pt; }
+  .wordmark { margin: 0; padding: 0; font-size: 8.5pt; color: #000000; text-decoration: none; }
+
+  h1 { margin: 0 0 9pt; font-size: 21pt; line-height: 1.15; color: #000000; break-after: avoid; page-break-after: avoid; }
+
+  .lede { margin: 0 0 12pt; font-size: 12pt; line-height: 1.35; color: #000000; }
+
+  p { margin: 0 0 8pt; orphans: 2; widows: 2; }
+
+  .label, .section-label { color: #000000; font-size: 8.5pt; }
+
+  .section-label { margin: 14pt 0 6pt; break-after: avoid; page-break-after: avoid; }
+
+  ul { margin: 0 0 8pt; }
+  li { margin: 0 0 3pt; break-inside: avoid; }
+  li::marker { color: #000000; }
+
+  .panel {
+    margin: 0 0 11pt;
+    padding: 9pt 11pt;
+    background: #ffffff;
+    border: 1pt solid #000000;
+    border-left: 4pt solid #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .panel-note { border-top: 0.5pt solid #000000; }
+
+  .doors { margin: 0 0 14pt; }
+  .door { border: 0.5pt solid #000000; padding: 10pt 12pt; break-inside: avoid; page-break-inside: avoid; }
+  .door h2 { color: #000000; font-size: 14pt; break-after: avoid; page-break-after: avoid; }
+  .door-if { color: #000000; }
+  .door-go a { color: #000000; font-size: 9pt; padding: 0; }
+  .door-go a::after { content: none; }
+
+  .bio { border-top: 0.5pt solid #000000; }
+
+  a { color: #000000; text-decoration: none; }
+
+  .site-footer {
+    margin: 16pt 0 0;
+    padding-top: 9pt;
+    border-top: 0.5pt solid #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .footer-block { margin: 0 0 7pt; }
+  .site-footer a { display: inline; padding: 0; font-size: 9.5pt; color: #000000; text-decoration: none; }
+  .wordmark:hover, .door:hover { border-color: inherit; }
 }
