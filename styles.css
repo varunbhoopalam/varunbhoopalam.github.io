@@ -328,3 +328,97 @@ li::marker { color: var(--rust); }
   .site-footer a { display: inline; padding: 0; font-size: 9.5pt; color: #000000; text-decoration: none; }
   .wordmark:hover, .door:hover { border-color: inherit; }
 }
+
+/* ---------- resume page ---------- */
+
+.resume-headline {
+  margin: -8px 0 clamp(22px, 5vw, 28px);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--rust);
+}
+
+.job { margin: 0 0 clamp(26px, 6vw, 34px); }
+.job:last-of-type { margin-bottom: 0; }
+
+.job-company {
+  margin: 0 0 2px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 5vw, 1.375rem);
+  line-height: 1.2;
+  color: var(--deep);
+}
+
+.job-loc {
+  display: block;
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.job-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  justify-content: space-between;
+  margin: clamp(14px, 3.4vw, 18px) 0 6px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.job-role .job-dates { font-weight: 400; color: var(--muted); white-space: nowrap; }
+
+.job ul { margin: 0 0 10px; font-size: 1.0625rem; line-height: 1.5; }
+
+.stack {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.stack strong { font-weight: 600; color: var(--ink); }
+
+.skills { font-size: 1.0625rem; line-height: 1.55; }
+
+.bio-more { margin: 14px 0 0; }
+.bio-more a {
+  display: inline-block;
+  padding: 8px 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.7188rem;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media print {
+  .no-print, .bio-more { display: none !important; }
+
+  .resume-headline { margin: 0 0 10pt; font-size: 10pt; color: #000000; }
+
+  .job { margin: 0 0 12pt; }
+  .job-company { font-size: 12.5pt; color: #000000; }
+  .job-loc { margin: 0 0 2pt; font-size: 8.5pt; color: #000000; }
+
+  .job-role { margin: 7pt 0 3pt; font-size: 9.5pt; color: #000000; break-after: avoid; page-break-after: avoid; }
+  .job-role .job-dates { color: #000000; }
+  .job ul { margin: 0 0 5pt; font-size: 10.5pt; }
+
+  .stack { font-size: 9.5pt; color: #000000; }
+  .stack strong { color: #000000; }
+  .skills { font-size: 10.5pt; }
+}
